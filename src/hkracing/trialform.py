@@ -48,7 +48,8 @@ TRIAL_FEATURES = ["tr_count", "tr_recent", "tr_days", "tr_fig_rel", "tr_best_rel
                   "tr_easy", "tr_pushed", "tr_trouble", "tr_fig_fresh"]
 
 _EASY = re.compile(r"under (?:a )?hold|not (?:fully )?(?:tested|asked|extended|ridden out)|conservativ|"
-                   r"without being asked|untested|ridden quietly|hands and heels|in hand|eased", re.I)
+                   r"without being asked|untested|ridden quietly|hands and heels|in hand|eased|comfortabl|"
+                   r"under (?:his|her|its) own steam", re.I)
 _PUSHED = re.compile(r"hard ridden|urged|pushed|niggled|scrubbed|weakened|tailed off|gave ground|faded|"
                      r"laboured|struggled|one[- ]paced|no impression|outpaced|tired", re.I)
 _TROUBLE = re.compile(r"slow(?:ly)? (?:to begin|away|into stride)|missed the break|blocked|checked|hampered|"

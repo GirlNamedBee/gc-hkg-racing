@@ -59,3 +59,12 @@ def test_store_and_trial_features():
     # A trial on race day or after doesn't count.
     late = add_trial_features(df.assign(race_date=pd.Timestamp("2025-09-02")), runs)
     assert late.tr_recent.sum() == 0
+
+
+def test_easy_trial_phrases():
+    from hkracing.trialform import _EASY
+    for text in ("Under a hold for 4th; ran on nicely.", "Led centre track; ran on for 2nd comfortably.",
+                 "Up with the pace, ran on under his own steam.", "Raced under her own steam late."):
+        assert _EASY.search(text), text
+    for text in ("Hard ridden to finish 3rd.", "Slowly away; ran on steadily."):
+        assert not _EASY.search(text), text
