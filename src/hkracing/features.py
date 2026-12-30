@@ -8,7 +8,8 @@ see hkracing.speed). Jockey, trainer and draw records use only races on earlier 
 Sectional features (finishing speed over the last 400m, race-shape-adjusted figures) come from
 hkracing.sectionals, barrier trial features from hkracing.trialform, trackwork features from
 hkracing.trackform, gear features from hkracing.gearform and course features (Happy Valley vs Sha Tin
-aptitude, and the level of HV form) from hkracing.courseform. Surface features (turf vs the all-weather
+aptitude, and the level of HV form) from hkracing.courseform, and comment features (comments on running and the
+stewards' incident reports on earlier runs; tested, not in FEATURES) from hkracing.commentform. Surface features (turf vs the all-weather
 track) compare the horse's figures on today's surface with its figures on the other one. Most features are expressed relative to the rest of the field, since the model compares
 horses within a race.
 """
@@ -19,6 +20,7 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
+from .commentform import add_comment_features, comment_runs
 from .courseform import COURSE_FEATURES, add_course_features, venue_offset
 from .gearform import GEAR_FEATURES, add_gear_features, runner_gear
 from .sectionals import run_measures
@@ -216,4 +218,5 @@ def build_features(conn: sqlite3.Connection, fit_before: str = "2019/20") -> pd.
     df = add_trial_features(df, trial_runs(conn, fit_before))
     df = add_gear_features(df, runner_gear(conn))
     df = add_course_features(df, venue_offset(df, fit_before))
+    df = add_comment_features(df, comment_runs(conn))
     return add_trackwork_features(df, track_work(conn))
