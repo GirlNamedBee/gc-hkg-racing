@@ -2,7 +2,10 @@
 (hkracing.corunning) and the stewards' Racing Incident Reports (hkracing.incidents).
 
     comment_runs(conn)                 -> DataFrame, one row per run that has either text
-    add_comment_features(df, runs)     -> df with COMMENT_FEATURES added
+    add_comment_features(df, runs)     -> df with COMMENT_FEATURES added (call on build_features' output)
+
+Tested 2026-12-30 (walk-forward 2020/21-2026/27, 5,373 races): none of these add to the final odds or to the
+current features, so they are not in FEATURES and build_features does not compute them.
 
 Each earlier run's text is reduced to flags (regexes below). Per starter, from its previous run:
 
